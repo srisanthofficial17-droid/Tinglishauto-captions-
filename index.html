@@ -1,103 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>Tinglish Subtitle Studio</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12"><title>Tinglish Studio V3 — Animated Captions</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#29364d;--text:#edf3ff;--muted:#a9b6ca;--accent:#75a7ff;--green:#75d6a0}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b30,#080d17 65%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(900px,100%);margin:auto;padding:18px 14px 48px}header{text-align:center;padding:16px 4px 20px}h1{font-size:clamp(1.6rem,7vw,2.3rem);line-height:1.15;margin:8px 0}h2{font-size:1.15rem;margin:0 0 12px}.muted,.small{color:var(--muted)}.small{font-size:.87rem}.logo{font-size:2.3rem}
-.panel{background:#121d30ef;border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 12px 35px #0003}
-label{display:block;font-weight:700;margin-bottom:8px}.upload{display:block;border:1.5px dashed #587096;border-radius:14px;padding:18px 12px;text-align:center;background:#0b1424}
-input[type=file]{width:100%;color:var(--muted);margin-top:10px}button,.download{border:0;border-radius:12px;padding:13px 15px;background:var(--accent);color:#081326;font-size:1rem;font-weight:750;cursor:pointer;text-decoration:none;display:block;text-align:center}
-button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#263751;color:var(--text)}.full{width:100%;margin-top:12px}
-.status{padding:12px;border-radius:12px;background:#0b1424;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
-progress{width:100%;height:12px;margin-top:10px;accent-color:var(--accent)}
-.pill{display:inline-block;padding:4px 9px;border:1px solid #36516f;border-radius:99px;color:var(--green);font-size:.78rem}
-.preview-wrap{position:relative;background:#05080e;border-radius:14px;overflow:hidden;aspect-ratio:9/16;width:min(100%,330px);margin:10px auto 0;display:flex;align-items:center;justify-content:center}
-video{width:100%;height:100%;object-fit:cover;background:#05080e}
-.preview-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#8998ad;text-align:center;padding:20px;pointer-events:none}
-.caption-overlay{position:absolute;left:5%;right:5%;bottom:13%;text-align:center;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.18;font-weight:900;text-shadow:0 2px 6px #000b}
-.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.template{border:1px solid var(--line);background:#0b1424;color:var(--text);border-radius:12px;padding:10px;text-align:left;min-height:74px}
-.template.active{border:2px solid var(--accent);background:#172945}
-.template strong{display:block;font-size:.9rem}.template span{font-size:.76rem;color:var(--muted)}
-.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
-select,input[type=color],input[type=range]{width:100%;margin-top:6px}
-select{padding:10px;border-radius:10px;background:#0b1424;color:var(--text);border:1px solid var(--line)}
-textarea{width:100%;min-height:160px;background:#080f1c;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:14px/1.5 ui-monospace,monospace}
-details{margin-top:12px}summary{cursor:pointer;font-weight:700}
-@media(min-width:700px){.template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.editor-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
-footer{text-align:center;color:var(--muted);font-size:.82rem;padding:18px}
-</style>
-</head>
-<body>
-<main>
-<header><div class="logo">🎬</div><h1>Tinglish Subtitle Studio</h1>
-<p class="muted">Telugu speech → Tinglish captions → Instagram-style preview → SRT</p>
-<span class="pill">20 caption templates · No paid API</span></header>
-
-<section class="panel">
-<h2>1. Upload video or audio</h2>
-<div class="upload">📁<br><strong>Choose a video from your phone</strong><div class="small">MP4, MOV, WebM, MP3, WAV, M4A (browser support varies)</div>
-<input id="media" type="file" accept="video/*,audio/*"></div>
-<p class="small" id="fileInfo">For mobile, test with a short clip and clear Telugu audio first.</p>
-</section>
-
-<section class="panel">
-<h2>2. Choose a caption template</h2>
-<p class="small">Tap a style to preview it on your video. These are original presets inspired by common short-video caption trends, not copied from a specific creator.</p>
-<div class="template-grid" id="templateGrid"></div>
-<div class="editor-layout">
-<div>
-<label for="captionText" style="margin-top:14px">Preview caption text</label>
-<textarea id="captionText">Em jarigindho chudandi!</textarea>
-<div class="row" style="margin-top:10px">
-<div><label for="fontSize">Text size</label><input id="fontSize" type="range" min="18" max="54" value="32"></div>
-<div><label for="position">Position</label><select id="position"><option value="13">Bottom</option><option value="35">Middle</option><option value="72">Top</option></select></div>
-</div>
-</div>
-<div>
-<label style="margin-top:14px">Live video preview</label>
-<div class="preview-wrap">
-<video id="videoPreview" playsinline controls hidden></video>
-<div class="preview-placeholder" id="placeholder">Upload a video to see your caption template</div>
-<div class="caption-overlay" id="captionOverlay">Em jarigindho chudandi!</div>
-</div>
-<p class="small">Preview uses the selected template and sample caption.</p>
-</div>
-</div>
-</section>
-
-<section class="panel">
-<h2>3. Generate Tinglish subtitles</h2>
-<p class="small">The free Whisper model is downloaded to your browser on first use (hundreds of MB). Processing is local after download; phone memory and browser support may limit video length.</p>
-<button id="generate" class="full" disabled>Generate Tinglish SRT</button>
-<progress id="progress" max="100" value="0" hidden></progress>
-<div id="status" class="status" aria-live="polite">Choose a file to begin.</div>
-</section>
-
-<section class="panel" id="resultPanel" hidden>
-<h2>4. Review and export</h2>
-<p class="small">Review Tinglish spelling and timestamps. SRT is a plain subtitle format and does not store the visual template styling; use the selected style as a guide when styling captions in Premiere Pro.</p>
-<textarea id="srtPreview" spellcheck="false"></textarea>
-<a id="download" class="download full" download="tinglish_subtitles.srt">⬇ Download SRT for Premiere Pro</a>
-<button id="updateDownload" class="secondary full">Update download from edited SRT</button>
-</section>
-
-<section class="panel">
-<details><summary>How to use the SRT in Premiere Pro</summary>
-<ol><li>Download the .srt file.</li><li>In Premiere Pro, choose File → Import.</li><li>Import the SRT and place it on the timeline above your video.</li><li>Apply font, color, background and position settings inspired by your chosen template.</li></ol>
-</details>
-<details><summary>Privacy and limitations</summary>
-<p class="small">This prototype has no paid transcription API or app-specific upload endpoint. The browser downloads model files from a public CDN. Speech recognition and basic Telugu transliteration can make mistakes. The 20 templates affect the preview only; they are not burned into the video and are not embedded in SRT.</p>
-</details>
-</section>
-<footer>Mobile-friendly prototype · Free open model · Proofread captions before publishing</footer>
-</main>
-<script type="module" src="app.js"></script>
-</body></html>
+:root{color-scheme:dark;--bg:#080b12;--panel:#121827;--line:#273247;--muted:#9aa9c0;--white:#f7f8fc;--accent:#ff7a35;--lime:#d7ff42}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c2436,#080b12 60%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:auto;padding:16px 13px 60px}header{text-align:center;padding:20px 5px 24px}header .logo{font-size:30px}h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:8px 0}h2{font-size:18px;margin:0 0 12px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}.pill{display:inline-block;border:1px solid #48546a;border-radius:99px;padding:4px 10px;font-size:12px;color:#d9e2f2}.panel{background:#111827ed;border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 14px 38px #0005}.upload{display:block;border:1px dashed #64748b;padding:17px;border-radius:13px;text-align:center;background:#0a101b}input[type=file]{width:100%;margin-top:10px;color:var(--muted)}button,.download{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(120deg,#ff9a44,#ff633d);color:#170d09;font-weight:800;font-size:14px;text-align:center;text-decoration:none;cursor:pointer;display:block;width:100%;margin-top:10px}button.secondary{background:#29364d;color:#f4f6fb}button:disabled{opacity:.45}.preview-wrap{position:relative;width:min(100%,380px);aspect-ratio:9/16;background:#030407;border-radius:16px;overflow:hidden;margin:12px auto}.preview-wrap video{width:100%;height:100%;object-fit:contain;background:#000}.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#aab4c5;pointer-events:none}.caption-overlay{position:absolute;left:5%;right:5%;bottom:13%;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:1000;line-height:1.12;pointer-events:none;transform-origin:center;text-shadow:0 3px 9px #000;transition:opacity .12s}.caption-overlay .word{display:inline-block;margin:0 .07em}.caption-overlay .active-word{color:var(--lime);transform:scale(1.08)}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.template{background:#0b111d;border:1px solid #344158;color:#fff;border-radius:12px;padding:9px;min-height:90px;text-align:left;overflow:hidden}.template.active{border:2px solid #ff914d;background:#202b40}.template .sample{display:block;font-size:18px;font-weight:1000;letter-spacing:.3px;margin-bottom:5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.template small{color:#aebbd0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}label{display:block;font-weight:750;font-size:13px;margin:8px 0 5px}input[type=range],input[type=color],select,textarea{width:100%}select,input[type=color]{padding:10px;border-radius:10px;background:#0a111d;color:#fff;border:1px solid #3a465b}textarea{min-height:135px;background:#080e18;color:#fff;border:1px solid #344158;border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,monospace}.row{display:flex;gap:9px}.row>*{flex:1}.status{white-space:pre-wrap;background:#0a111d;padding:11px;border-radius:10px;color:#b9c6d8;margin-top:10px}progress{width:100%;accent-color:#ff8746;margin-top:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions>*{margin:0}.tiny{font-size:12px;color:#aab6c9}.preview-wrap[data-anim="pop"] .caption-overlay{animation:pop .42s both}.preview-wrap[data-anim="bounce"] .caption-overlay{animation:bounce .65s both}.preview-wrap[data-anim="slide"] .caption-overlay{animation:slide .5s both}.preview-wrap[data-anim="zoom"] .caption-overlay{animation:zoom .55s both}.preview-wrap[data-anim="type"] .caption-overlay{animation:typeIn .7s steps(18,end) both;overflow:hidden}.preview-wrap[data-anim="glow"] .caption-overlay{animation:glow 1.6s ease-in-out infinite alternate}.preview-wrap[data-anim="shake"] .caption-overlay{animation:shake .45s both}.preview-wrap[data-anim="rise"] .caption-overlay{animation:rise .55s both}@keyframes pop{0%{transform:scale(.35);opacity:0}75%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes bounce{0%{transform:translateY(80px);opacity:0}60%{transform:translateY(-13px)}100%{transform:translateY(0);opacity:1}}@keyframes slide{from{transform:translateX(-110%);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes zoom{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}@keyframes typeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes glow{from{filter:drop-shadow(0 0 2px #fff)}to{filter:drop-shadow(0 0 14px #ff9b35)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}@media(min-width:760px){.template-grid{grid-template-columns:repeat(4,1fr)}.editor{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}}
+</style></head><body><main>
+<header><div class="logo">🎬</div><h1>Tinglish <span style="color:#ff9854">Studio V3</span></h1><p class="muted">Telugu speech → editable Tinglish → animated captions</p><span class="pill">25 animated styles · free browser-based workflow</span></header>
+<section class="panel"><h2>01 · Add your video or audio</h2><div class="upload">📁 Choose a clip from your phone<input id="media" type="file" accept="video/*,audio/*"></div><p class="hint" id="fileInfo">Best for testing: a short clip with clear Telugu speech.</p></section>
+<section class="panel"><h2>02 · Animated caption preview</h2><p class="hint">Upload a video, generate subtitles, then press play. Captions follow the SRT timestamps.</p><div class="preview-wrap" id="previewWrap" data-anim="pop"><video id="videoPreview" playsinline controls></video><div class="placeholder" id="placeholder">Your video preview appears here</div><div class="caption-overlay" id="captionOverlay">YOUR HOOK TEXT</div></div><div class="actions"><button class="secondary" id="replayAnim">Replay animation</button><button class="secondary" id="previewSample">Show sample hook</button></div></section>
+<section class="panel"><h2>03 · Choose a premium style</h2><div class="template-grid" id="templateGrid"></div><div class="fields"><div><label for="fontSize">Text size</label><input id="fontSize" type="range" min="18" max="64" value="38"></div><div><label for="position">Caption position</label><select id="position"><option value="13">Bottom</option><option value="35">Middle</option><option value="72">Top</option></select></div><div><label for="animation">Animation</label><select id="animation"><option value="pop">Pop</option><option value="bounce">Bounce</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="type">Typewriter</option><option value="glow">Neon glow</option><option value="shake">Shake</option><option value="rise">Rise</option></select></div><div><label for="accent">Highlight colour</label><input id="accent" type="color" value="#d7ff42"></div></div><label for="hookText">Hook / preview text</label><textarea id="hookText">EE VIDEO CHUSTHE SHOCK AVUTARU!</textarea><p class="tiny">Templates are original designs inspired by short-form motion-graphics styles, not copies of another creator's pack.</p></section>
+<section class="panel"><h2>04 · Generate Telugu → Tinglish</h2><p class="hint">The free Whisper model downloads on first use (hundreds of MB). Audio is processed in your browser after download. Use short clips on mobile.</p><button id="generate" disabled>Generate Tinglish captions</button><progress id="progress" max="100" value="0" hidden></progress><div class="status" id="status">Choose a video or audio file to begin.</div></section>
+<section class="panel" id="resultPanel" hidden><h2>05 · Edit and export</h2><p class="hint">Proofread names, slang and spelling. Spoken Telugu varies, so automatic conversion cannot guarantee perfect Tinglish.</p><label for="srtPreview">Edit subtitle text and timings (SRT)</label><textarea id="srtPreview" spellcheck="false"></textarea><div class="actions" style="margin-top:9px"><button id="syncPreview">Update preview captions</button><a class="download" id="downloadSrt" download="tinglish-captions.srt">Download SRT</a></div><button id="exportVideo" class="secondary">Export captioned video (WebM)</button><p class="tiny">Video export uses your browser's recording support. Some phones may not support it or may export without audio. SRT remains the most compatible option.</p><div class="status" id="exportStatus">Choose a template and review captions before exporting.</div></section>
+<section class="panel"><h2>Privacy & free-use notes</h2><p class="hint">No paid API key is used. The AI model is fetched from a public model CDN and cached by your browser. Video export is local and depends on browser support. This tool does not upload your media to a private transcription server.</p></section>
+<footer class="tiny" style="text-align:center;padding:14px">Tinglish Studio V3 · Made for mobile creators</footer></main><script type="module" src="app.js"></script></body></html>
